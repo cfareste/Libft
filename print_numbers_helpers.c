@@ -92,7 +92,7 @@ int	print_hex_prefix(int fd, unsigned int n, char specifier)
 		return (print_raw_string(fd, "0x"));
 }
 
-int	check_for_signs_flags(int n, t_ft_printf_flags *flags)
+int	check_for_signs_flags(long n, t_ft_printf_flags *flags)
 {
 	if (flags->plus && n >= 0 && print_raw_char(flags->fd, '+') == -1)
 		return (-1);
