@@ -55,7 +55,7 @@ static int	check_padding_difference(char *num_str, t_ft_printf_flags *flags)
 	return (padding);
 }
 
-int	print_precised_number(char *num_str, t_ft_printf_flags *flags, unsigned int n)
+int	print_precised_number(char *num_str, t_ft_printf_flags *flags, unsigned long n)
 {
 	int	i;
 	int	precision;
