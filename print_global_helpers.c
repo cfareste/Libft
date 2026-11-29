@@ -14,14 +14,18 @@
 
 int	print_width(int fd, int bytes, char byte_to_print)
 {
-	int	i;
+    char padding[64];
+    int remaining = bytes;
 
-	i = 0;
-	while (i < bytes)
-	{
-		if (print_raw_char(fd, byte_to_print) == -1)
-			return (-1);
-		i++;
-	}
-	return (i);
+    if (remaining <= 0)
+        return 0;
+    ft_memset(padding, byte_to_print, sizeof(padding));
+    while (remaining > 0)
+    {
+        int chunk = remaining < (int)sizeof(padding) ? remaining : (int)sizeof(padding);
+        if (ft_output_write(fd, padding, chunk) < 0)
+            return -1;
+        remaining -= chunk;
+    }
+    return bytes;
 }

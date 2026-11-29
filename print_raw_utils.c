@@ -15,21 +15,12 @@
 
 int	print_raw_char(int fd, char c)
 {
-	return (write(fd, &c, 1));
+	return (ft_output_write(fd, &c, 1));
 }
 
 int	print_raw_string(int fd, char *str)
 {
-	int	i;
-
-	i = 0;
 	if (!str)
-		return (print_raw_string(fd, "(null)"));
-	while (str[i])
-	{
-		if (print_raw_char(fd, str[i]) == -1)
-			return (-1);
-		i++;
-	}
-	return (i);
+		str = "(null)";
+	return (ft_output_write(fd, str, ft_strlen(str)));
 }

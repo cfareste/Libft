@@ -104,6 +104,9 @@ typedef struct s_ft_printf_flags
 	int fd;
 }	t_ft_printf_flags;
 
+void	ft_output_enable_buffering(void);
+long	ft_output_write(int fd, const char *data, unsigned long length);
+int		ft_output_flush(void);
 int		ft_printf(char const *str, ...);
 int		ft_fprintf(int fd, char const *str, ...);
 int		print_raw_char(int fd, char c);

@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "libft.h"
+#include <errno.h>
 #include <stdarg.h>
 #include <unistd.h>
 
@@ -61,58 +62,56 @@ static int	handle_flag(char const *str, int *pos, va_list *args, t_ft_printf_fla
 	return (handle_parameter(str, pos, args, flags, is_long));
 }
 
-int	ft_printf(char const *str, ...)
+static int print_format(int fd, const char *str, va_list *args)
 {
-	int		i;
-	int		final_length;
-	int		bytes_written;
-	va_list	args;
-	t_ft_printf_flags	flags;
+    t_ft_printf_flags flags;
+    int length = 0;
+    int i = 0;
 
-	i = 0;
-	final_length = 0;
-	flags.fd = STDOUT_FILENO;
-	reset_flags(&flags);
-	va_start(args, str);
-	while (str[i])
-	{
-		if (str[i] == '%')
-			bytes_written = handle_flag(str, &i, &args, &flags);
-		else
-			bytes_written = print_raw_char(flags.fd, str[i]);
-		if (bytes_written == -1)
-			return (va_end(args), -1);
-		final_length += bytes_written;
-		i++;
-	}
-	va_end(args);
-	return (final_length);
+    flags.fd = fd;
+    reset_flags(&flags);
+    while (str[i])
+    {
+        int written;
+        if (str[i] == '%')
+        {
+            written = handle_flag(str, &i, args, &flags);
+            i++;
+        }
+        else
+        {
+            int start = i;
+            while (str[i] && str[i] != '%')
+                i++;
+            written = ft_output_write(fd, str + start, i - start);
+        }
+        if (written < 0)
+            return -1;
+        length += written;
+    }
+    return length;
 }
 
-int	ft_fprintf(const int fd, char const *str, ...)
+int ft_printf(const char *str, ...)
 {
-	int		i;
-	int		final_length;
-	int		bytes_written;
-	va_list	args;
-	t_ft_printf_flags	flags;
+    va_list args;
+    va_start(args, str);
+    int length = print_format(STDOUT_FILENO, str, &args);
+    va_end(args);
+    return length;
+}
 
-	i = 0;
-	final_length = 0;
-	flags.fd = fd;
-	reset_flags(&flags);
-	va_start(args, str);
-	while (str[i])
-	{
-		if (str[i] == '%')
-			bytes_written = handle_flag(str, &i, &args, &flags);
-		else
-			bytes_written = print_raw_char(flags.fd, str[i]);
-		if (bytes_written == -1)
-			return (va_end(args), -1);
-		final_length += bytes_written;
-		i++;
-	}
-	va_end(args);
-	return (final_length);
+int ft_fprintf(int fd, const char *str, ...)
+{
+    if (fd == STDERR_FILENO)
+    {
+        int saved_errno = errno;
+        ft_output_flush();
+        errno = saved_errno;
+    }
+    va_list args;
+    va_start(args, str);
+    int length = print_format(fd, str, &args);
+    va_end(args);
+    return length;
 }

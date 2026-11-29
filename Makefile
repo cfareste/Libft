@@ -65,6 +65,7 @@ SRCS = ft_isdigit.c \
 		ft_tolower.c \
 		ft_toupper.c \
 		get_next_line.c \
+		ft_output.c \
 		ft_printf.c \
 		handle_flags_helpers.c \
 		print_complex_helpers.c \

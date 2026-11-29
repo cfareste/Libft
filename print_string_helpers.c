@@ -23,14 +23,9 @@ int	print_precised_string(int fd, char *str, int precision)
 	int	i;
 
 	i = 0;
-	while (str[i] && precision > 0)
-	{
-		if (print_raw_char(fd, str[i]) == -1)
-			return (-1);
+	while (i < precision && str[i])
 		i++;
-		precision--;
-	}
-	return (i);
+	return (ft_output_write(fd, str, i));
 }
 
 int	calculate_width(char *str, t_ft_printf_flags *flags)
