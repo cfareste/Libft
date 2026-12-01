@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include <errno.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include "libft.h"
 
@@ -18,6 +19,11 @@ void	*ft_calloc(size_t count, size_t size)
 {
 	void	*ptr;
 
+	if (size && count > SIZE_MAX / size)
+	{
+		errno = ENOMEM;
+		return (NULL);
+	}
 	ptr = malloc(count * size);
 	if (ptr)
 		ft_bzero(ptr, count * size);
